@@ -4,7 +4,26 @@
 
 ## Preface
 
-This effort is concentrated on reverse engineering of the Lightbits LBASSY0021 Xilinx Virtex Ultrascale+ XCVU7P FLVB2104AAZ FPGA in the form of the PCIe x16 low profile board.
+This effort is concentrated on reverse engineering of the Lightbits LBASSY0021 Xilinx Virtex Ultrascale+ XCVU7P FLVB2104AAZ FPGA in the form of the PCIe x16 low profile board, its peripherals and subsequent use of them.
+
+## Support
+
+Since July 24th the OpenFPGALoader project supports this board and its chip in programming and flashing of QSPI flash via my contribution. (https://github.com/trabucayre/openFPGALoader/pull/695)
+
+The generic flash command looks like so:
+
+```
+openFPGALoader -f -c <programmer of your choosing> --bulk-erase --fpga-part xcvu7p-flvb2104
+```
+with the added constraints parameters of the flash chip in the xdc:
+
+```
+set_property CONFIG_MODE SPIx4 [current_design]
+set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4 [current_design]
+set_property BITSTREAM.CONFIG.CONFIGRATE 85.0 [current_design]
+set_property BITSTREAM.CONFIG.SPI_FALL_EDGE YES [current_design]
+set_property BITSTREAM.CONFIG.SPI_32BIT_ADDR YES [current_design]
+```
 
 ## Programming
 
