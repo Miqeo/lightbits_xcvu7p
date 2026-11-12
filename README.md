@@ -97,6 +97,8 @@ The board itself features multiple packages that play a role in power management
 | TPS40428 TI 7CI C0KI G4 | ![](/images/ics/TPS40428.JPG) | TPS40428 | Dual Output, 2-Phase, Stackable PMBus Synchronous Buck Driverless Controller |
 | TPS53515 TI 91I A7IL | ![](/images/ics/TPS53515.JPG) | TPS53515 | 1.5V to 18V (4.5V to 25V Bias) Input, 12A Single Synchronous Step-Down SWIFT Converter |
 | UCD90160A | ![](/images/ics/UCD90160A.JPG) | UCD90160A | 16-Rail Power Supply Sequencer and Monitor With ACPI Support |
+| CER | ![](/images/ics/SN74LVC1G125.jpeg) | SN74LVC1G125 or compatible | Single bus buffer gate with 3 state output |
+| STR | ![](/images/ics/SN74LVC1T45.jpeg) | SN74LVC1T45 or compatible | Single bit dual supply bus transceiver with configurable voltage translation and 3 state outputs, DIR high |
 | | | MT40A512M16LY-062E:E | 8Gb DDR4 SDRAM |
 
 ## Questions?
