@@ -59,7 +59,7 @@ Info : JTAG tap: XCVU7P.tap tap/device found: 0x14b29093 (mfg: 0x049 (Xilinx), p
 
 *JTAG and IDCODE table of contents*
 
-## The clock source
+## Clock source
 
 To test the clock source and to get to know its frequency, a test pad was selected to output a certain frequency. On this board, an unpopulated clock footprint was used; it included an exposed pin **AL27** with the name of IO_L24P_T3U_N10_EMCCLK_65. This pin was highlighted with its associated path.
 
@@ -76,6 +76,23 @@ The pin was a type of general I/O, and thus it could be used to verify that the 
 ## General purpose I/O derivation
 
 I used a simple universal asynchronous transmitter, sending a unique number for each of the GPIO pins available in this footprint, 702 in total. The pin description effort is ongoing and the current state can be seen in this [constraints file](lightbits.xdc).
+
+## Memory onboard
+
+The accelerator is equipped with 10 GiB of DDR 4 memmory of which 2GiB are configured for lower part of DQ lines - similar to ECC. The pinout is available in the [constraints file](lightbits.xdc) and the configuration file for Vivado is worked on.
+
+The memory pinout is split between the two channels *mem_1* and *mem_2* the below list memory buses.
+
+| List | Range |
+|-|-|
+| mem_x_addr | 0 - 19 |
+| mem_x_nudm | 0 - 4 |
+| mem_x_nldm | 0 - 4 |
+| mem_x_udqsc | 0 - 4 |
+| mem_x_udqst | 0 - 4 |
+| mem_x_ldqsc | 0 - 4 |
+| mem_x_ldqst | 0 - 4 |
+| mem_x_dq | 0 - 71 |
 
 ## Components onboard
 
@@ -99,7 +116,7 @@ The board itself features multiple packages that play a role in power management
 | UCD90160A | ![](/images/ics/UCD90160A.JPG) | UCD90160A | 16-Rail Power Supply Sequencer and Monitor With ACPI Support |
 | CER | ![](/images/ics/SN74LVC1G125.jpeg) | SN74LVC1G125 or compatible | Single bus buffer gate with 3 state output |
 | STR | ![](/images/ics/SN74LVC1T45.jpeg) | SN74LVC1T45 or compatible | Single bit dual supply bus transceiver with configurable voltage translation and 3 state outputs, DIR high |
-| | | MT40A512M16LY-062E:E | 8Gb DDR4 SDRAM |
+| | | MT40A512M16LY-062E:E | 10GiB DDR4 SDRAM |
 
 ## Questions?
 
